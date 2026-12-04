@@ -25,7 +25,6 @@ import walkingkooka.plugin.PluginAliasSetLikeTesting;
 import walkingkooka.text.CaseSensitivity;
 import walkingkooka.tree.expression.ExpressionFunctionName;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -37,8 +36,7 @@ public final class ExpressionFunctionAliasSetTest implements PluginAliasSetLikeT
     ExpressionFunctionAlias,
     ExpressionFunctionAliasSet>,
     HashCodeEqualsDefinedTesting2<ExpressionFunctionAliasSet>,
-    ToStringTesting,
-    JsonNodeMarshallerUnmarshallerTesting<ExpressionFunctionAliasSet> {
+    ToStringTesting {
 
     private final static CaseSensitivity CASE_SENSITIVITY = CaseSensitivity.INSENSITIVE;
     
