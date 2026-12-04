@@ -137,8 +137,8 @@ public final class ExpressionFunctionSelectorTest implements PluginSelectorLikeT
     }
 
     @Test
-    public void testRoundtripCaseInsensitiveFunctionName() {
-        this.marshallRoundTripTwiceAndCheck(
+    public void testMarshallUnmarshallCaseInsensitiveFunctionName() {
+        this.marshallUnmarshallTwiceAndCheck(
             ExpressionFunctionSelector.parse(
                 "Hello 123@@@",
                 CaseSensitivity.INSENSITIVE
