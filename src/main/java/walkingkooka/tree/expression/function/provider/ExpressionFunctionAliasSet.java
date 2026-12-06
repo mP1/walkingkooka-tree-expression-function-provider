@@ -289,9 +289,12 @@ public final class ExpressionFunctionAliasSet extends AbstractSet<ExpressionFunc
         return JsonNode.string(text);
     }
 
-    static ExpressionFunctionAliasSet unmarshall(final JsonNode node,
+    static ExpressionFunctionAliasSet unmarshall(final JsonNode jsonNode,
                                                  final JsonNodeUnmarshallContext context) {
-        String text = node.stringOrFail();
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        String text = jsonNode.stringOrFail();
 
         CaseSensitivity caseSensitivity = CaseSensitivity.SENSITIVE;
         if (text.length() > 0 && CASE_INSENSITIVE_PREFIX == text.charAt(0)) {

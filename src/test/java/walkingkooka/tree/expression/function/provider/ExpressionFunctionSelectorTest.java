@@ -23,8 +23,8 @@ import walkingkooka.plugin.PluginSelectorLikeTesting;
 import walkingkooka.text.CaseSensitivity;
 import walkingkooka.tree.expression.ExpressionFunctionName;
 import walkingkooka.tree.expression.function.ExpressionFunction;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -147,12 +147,8 @@ public final class ExpressionFunctionSelectorTest implements PluginSelectorLikeT
     }
 
     @Override
-    public ExpressionFunctionSelector unmarshall(final JsonNode json,
-                                                 final JsonNodeUnmarshallContext context) {
-        return ExpressionFunctionSelector.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<ExpressionFunctionSelector, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return ExpressionFunctionSelector::unmarshall;
     }
 
     @Override

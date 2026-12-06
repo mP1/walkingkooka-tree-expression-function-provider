@@ -24,8 +24,8 @@ import walkingkooka.collect.set.Sets;
 import walkingkooka.plugin.PluginAliasSetLikeTesting;
 import walkingkooka.text.CaseSensitivity;
 import walkingkooka.tree.expression.ExpressionFunctionName;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -189,12 +189,8 @@ public final class ExpressionFunctionAliasSetTest implements PluginAliasSetLikeT
     // json.............................................................................................................
 
     @Override
-    public ExpressionFunctionAliasSet unmarshall(final JsonNode json,
-                                                 final JsonNodeUnmarshallContext context) {
-        return ExpressionFunctionAliasSet.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<ExpressionFunctionAliasSet, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return ExpressionFunctionAliasSet::unmarshall;
     }
 
     @Override
