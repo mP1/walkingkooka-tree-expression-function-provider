@@ -24,6 +24,9 @@ import walkingkooka.collect.set.Sets;
 import walkingkooka.plugin.PluginAliasSetLikeTesting;
 import walkingkooka.text.CaseSensitivity;
 import walkingkooka.tree.expression.ExpressionFunctionName;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
@@ -36,6 +39,7 @@ public final class ExpressionFunctionAliasSetTest implements PluginAliasSetLikeT
     ExpressionFunctionAlias,
     ExpressionFunctionAliasSet>,
     HashCodeEqualsDefinedTesting2<ExpressionFunctionAliasSet>,
+    JsonNodeMarshallableTesting2<ExpressionFunctionAliasSet, JsonNodeMarshallContext>,
     ToStringTesting {
 
     private final static CaseSensitivity CASE_SENSITIVITY = CaseSensitivity.INSENSITIVE;
@@ -188,6 +192,17 @@ public final class ExpressionFunctionAliasSetTest implements PluginAliasSetLikeT
 
     // json.............................................................................................................
 
+    @Test
+    @Override
+    public void testMarshallWithNullContextFails() {
+        JsonNodeMarshallableTesting2.super.testMarshallWithNullContextFails();
+    }
+
+    @Override
+    public ExpressionFunctionAliasSet createJsonMarshallable() {
+        return this.createJsonNodeMarshallingValue();
+    }
+
     @Override
     public JsonNodeUnmarshaller<ExpressionFunctionAliasSet, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
         return ExpressionFunctionAliasSet::unmarshall;
@@ -196,6 +211,11 @@ public final class ExpressionFunctionAliasSetTest implements PluginAliasSetLikeT
     @Override
     public ExpressionFunctionAliasSet createJsonNodeMarshallingValue() {
         return this.parseString("alias1 name1, name2, alias3 name3(\"999\") https://example.com/name3");
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // class............................................................................................................
