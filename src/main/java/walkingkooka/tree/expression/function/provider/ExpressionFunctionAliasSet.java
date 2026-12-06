@@ -28,6 +28,7 @@ import walkingkooka.tree.expression.ExpressionFunctionName;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.AbstractSet;
@@ -45,7 +46,8 @@ public final class ExpressionFunctionAliasSet extends AbstractSet<ExpressionFunc
     ExpressionFunctionSelector,
     ExpressionFunctionAlias,
     ExpressionFunctionAliasSet>,
-    ImmutableSortedSetDefaults<ExpressionFunctionAliasSet, ExpressionFunctionAlias> {
+    ImmutableSortedSetDefaults<ExpressionFunctionAliasSet, ExpressionFunctionAlias>,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     /**
      * An empty {@link ExpressionFunctionAliasSet}.
@@ -279,7 +281,10 @@ public final class ExpressionFunctionAliasSet extends AbstractSet<ExpressionFunc
         // helps force registry of json marshaller
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         String text = this.text();
 
         if (CaseSensitivity.INSENSITIVE == this.pluginAliasSet.<ExpressionFunctionPluginHelper>helper().caseSensitivity) {
