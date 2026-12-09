@@ -199,7 +199,7 @@ public final class ExpressionFunctionAliasSetTest implements PluginAliasSetLikeT
     }
 
     @Override
-    public ExpressionFunctionAliasSet createJsonMarshallable() {
+    public ExpressionFunctionAliasSet createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 
